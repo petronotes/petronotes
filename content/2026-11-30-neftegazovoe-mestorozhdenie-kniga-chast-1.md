@@ -46,17 +46,11 @@
 
 Так по неподвижной скале можно восстановить порядок событий. Дальше предстоит понять, какие силы меняли Землю и сколько времени заняли эти изменения.
 
-![а. Горизонтальное залегание](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-2-a.webp)
+![а. Горизонтальное залегание](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-2-a.webp "а. Горизонтальное залегание - [*Формация Ла-Йесера*](https://www.reddit.com/r/geology/comments/uryrgm/quebrada_de_las_conchas_argentina/)*, Аргентина.*")
 
-а. Горизонтальное залегание - [*Формация Ла-Йесера*](https://www.reddit.com/r/geology/comments/uryrgm/quebrada_de_las_conchas_argentina/)*, Аргентина.*
+![б. Складки](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-2-b.webp "б. Складки - [*Шевронные складки (chevron folds)*](https://www.geologypage.com/2018/12/millook-haven-beach-england.html)*, Англия*")
 
-![б. Складки](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-2-b.webp)
-
-б. Складки - [*Шевронные складки (chevron folds)*](https://www.geologypage.com/2018/12/millook-haven-beach-england.html)*, Англия*
-
-![в. Угловое несогласие](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-2-v.webp)
-
-*в. Угловое несогласие -* [*Валлис-Вейс*](https://en.wikipedia.org/wiki/Vallis_Vale)*, Англия*
+![в. Угловое несогласие](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-2-v.webp "*в. Угловое несогласие -* [*Валлис-Вейс*](https://en.wikipedia.org/wiki/Vallis_Vale)*, Англия*")
 
 *Рис. 1.2. Примеры обнажений*
 
@@ -70,9 +64,7 @@
 
 Такая последовательность требовала больших промежутков времени. Поэтому Хаттон обосновывал необходимость глубокой, длительной истории Земли, хотя измерить ее в годах еще не мог.
 
-![Портрет Джеймса Хаттона](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-3.webp)
-
-Рис. 1.3. Портрет Джеймса Хаттона [[3](https://www.usgs.gov/news/powell-expedition-geologic-time-then-and-now)]
+![Портрет Джеймса Хаттона](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-3.webp "Рис. 1.3. Портрет Джеймса Хаттона [[3](https://www.usgs.gov/news/powell-expedition-geologic-time-then-and-now)]")
 
 Возникал следующий вопрос: как разобраться в древних процессах, если наблюдать их непосредственно уже невозможно? Здесь помогало изучение современной Земли. Чарльз Лайель в «Основах геологии», опубликованных в 1830-1833 годах, последовательно показывал, как работа рек, вулканов, моря и других природных процессов позволяет объяснять признаки, сохранившиеся в горных породах. Этот подход связан с **принципом актуализма**.
 
@@ -86,9 +78,7 @@
 
 Решающее значение приобрели ископаемые. Уильям Смит заметил, что характерные комплексы организмов сменяются в слоях в определенной последовательности. Сопоставляя такие комплексы, можно было узнавать положение пород в общей последовательности даже в удаленных обнажениях. На этой основе Смит составил геологическую карту Англии, Уэльса и южной Шотландии, опубликованную в 1815 году (рис.1.4) [[1](https://www.nhm.ac.uk/discover/first-geological-map-of-britain.html)].
 
-![Геологическая карта Уильяма Смита](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-4.webp)
-
-Рис. 1.4. Геологическая карта Уильяма Смита [[1](https://www.nhm.ac.uk/discover/first-geological-map-of-britain.html)]
+![Геологическая карта Уильяма Смита](./content/images/neftegazovoe-mestorozhdenie-kniga-chast-1/1-4.webp "Рис. 1.4. Геологическая карта Уильяма Смита [[1](https://www.nhm.ac.uk/discover/first-geological-map-of-britain.html)]")
 
 Здесь найденная морская раковина получает еще одну роль. Она может свидетельствовать об условиях обитания организма, а вместе с другими ископаемыми помогает определить место слоя в истории. Для такого сопоставления важно знать, какие организмы существовали одновременно, насколько широко они были распространены и не были ли их остатки переотложены.
 
