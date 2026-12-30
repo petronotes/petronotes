@@ -263,21 +263,43 @@ var CMS = (function () {
     xhr.send();
   }
 
+  // ========== CATEGORY NAVIGATION ==========
+  function categoryHref(category) {
+    return './index.html' + (category ? '?category=' + encodeURIComponent(category) : '') + '#articles';
+  }
+
+  function renderCategoryFilters(posts, container, requested) {
+    var categories = Array.from(new Set(posts.map(function (post) {
+      return post.category;
+    }).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+    var selected = categories.indexOf(requested) !== -1 ? requested : '';
+    container.innerHTML = '';
+    [''].concat(categories).forEach(function (category) {
+      var link = document.createElement('a');
+      link.className = 'category-filter-link';
+      link.href = categoryHref(category);
+      link.textContent = category || 'Все статьи';
+      if (category === selected) link.setAttribute('aria-current', 'page');
+      container.appendChild(link);
+    });
+    return selected;
+  }
+
   // ========== RENDER INDEX CARDS ==========
   function renderArticleCards(posts, container) {
     container.innerHTML = '';
 
     posts.forEach(function (post) {
-      var card = document.createElement('a');
-      card.href = './article.html?slug=' + encodeURIComponent(post.slug);
+      var card = document.createElement('article');
+      var articleHref = './article.html?slug=' + encodeURIComponent(post.slug);
       card.className = 'article-card';
 
       card.innerHTML =
         '<div class="article-card-meta">' +
-          '<span class="article-card-tag">' + escapeHtml(post.category) + '</span>' +
+          '<a class="article-card-tag category-filter-link" href="' + categoryHref(post.category) + '">' + escapeHtml(post.category) + '</a>' +
           '<span class="article-card-date">' + formatDate(post.date) + '</span>' +
         '</div>' +
-        '<h3>' + escapeHtml(post.title) + '</h3>' +
+        '<h3><a class="card-title-link" href="' + articleHref + '">' + escapeHtml(post.title) + '</a></h3>' +
         '<p>' + escapeHtml(post.excerpt) + '</p>';
 
       container.appendChild(card);
@@ -288,7 +310,7 @@ var CMS = (function () {
   function renderArticle(post, markdownContent, headerEl, bodyEl) {
     // Render header
     headerEl.innerHTML =
-      '<span class="article-category">' + escapeHtml(post.category) + '</span>' +
+      '<a class="article-category category-filter-link" href="' + categoryHref(post.category) + '">' + escapeHtml(post.category) + '</a>' +
       '<h1 class="article-title">' + escapeHtml(post.title) + '</h1>' +
       '<time class="article-date" datetime="' + post.date + '">' + formatDate(post.date) + '</time>';
 
@@ -310,10 +332,10 @@ var CMS = (function () {
     var gridHtml = '';
     related.forEach(function (post) {
       gridHtml +=
-        '<a href="./article.html?slug=' + encodeURIComponent(post.slug) + '" class="related-card">' +
-          '<div class="related-card-tag">' + escapeHtml(post.category) + '</div>' +
-          '<h3>' + escapeHtml(post.title) + '</h3>' +
-        '</a>';
+        '<article class="related-card">' +
+          '<a class="related-card-tag category-filter-link" href="' + categoryHref(post.category) + '">' + escapeHtml(post.category) + '</a>' +
+          '<h3><a class="card-title-link" href="./article.html?slug=' + encodeURIComponent(post.slug) + '">' + escapeHtml(post.title) + '</a></h3>' +
+        '</article>';
     });
 
     container.innerHTML =
@@ -337,6 +359,7 @@ var CMS = (function () {
     loadManifest: loadManifest,
     loadArticle: loadArticle,
     parseMarkdown: parseMarkdown,
+    renderCategoryFilters: renderCategoryFilters,
     renderArticleCards: renderArticleCards,
     renderArticle: renderArticle,
     renderRelated: renderRelated,

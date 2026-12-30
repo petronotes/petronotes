@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="./base.css">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=20261230-categories">
      
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -74,8 +74,9 @@
     </section>
 
     <!-- ARTICLES — dynamically loaded from CMS -->
-    <section class="articles-section">
+    <section class="articles-section" id="articles">
       <div class="container container--wide">
+        <nav class="category-filters" id="categoryFilters" aria-label="Категории статей"></nav>
         <div class="articles-grid" id="articlesGrid">
           <!-- Loading state -->
           <div class="loading-state" id="loadingState">
@@ -117,7 +118,7 @@
 
 </div>
 
-<script src="./cms.js"></script>
+<script src="./cms.js?v=20261230-categories"></script>
 <script src="./app.js"></script>
 <script>
   // Load articles from CMS manifest
@@ -127,7 +128,33 @@
       grid.innerHTML = '<p style="color:var(--color-text-muted);text-align:center;padding:var(--space-8) 0;">Не удалось загрузить статьи.</p>';
       return;
     }
-    CMS.renderArticleCards(posts, grid);
+    var filters = document.getElementById('categoryFilters');
+
+    function render() {
+      var requested = new URLSearchParams(window.location.search).get('category') || '';
+      var category = CMS.renderCategoryFilters(posts, filters, requested);
+      var visible = category ? posts.filter(function (post) {
+        return post.category === category;
+      }) : posts;
+      CMS.renderArticleCards(visible, grid);
+    }
+
+    function onCategoryClick(event) {
+      var link = event.target.closest('a.category-filter-link');
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.href !== window.location.href) window.history.pushState(null, '', link.href);
+      render();
+      var active = filters.querySelector('[aria-current="page"]');
+      if (active) active.focus({ preventScroll: true });
+      filters.scrollIntoView({ block: 'start' });
+    }
+
+    filters.addEventListener('click', onCategoryClick);
+    grid.addEventListener('click', onCategoryClick);
+    window.addEventListener('popstate', render);
+    render();
   });
 </script>
 <script data-pplx-inline-edit>
