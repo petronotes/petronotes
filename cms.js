@@ -268,23 +268,6 @@ var CMS = (function () {
     return './index.html' + (category ? '?category=' + encodeURIComponent(category) : '') + '#articles';
   }
 
-  function renderCategoryFilters(posts, container, requested) {
-    var categories = Array.from(new Set(posts.map(function (post) {
-      return post.category;
-    }).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, 'ru'); });
-    var selected = categories.indexOf(requested) !== -1 ? requested : '';
-    container.innerHTML = '';
-    [''].concat(categories).forEach(function (category) {
-      var link = document.createElement('a');
-      link.className = 'category-filter-link';
-      link.href = categoryHref(category);
-      link.textContent = category || 'Все статьи';
-      if (category === selected) link.setAttribute('aria-current', 'page');
-      container.appendChild(link);
-    });
-    return selected;
-  }
-
   // ========== RENDER INDEX CARDS ==========
   function renderArticleCards(posts, container) {
     container.innerHTML = '';
@@ -359,7 +342,6 @@ var CMS = (function () {
     loadManifest: loadManifest,
     loadArticle: loadArticle,
     parseMarkdown: parseMarkdown,
-    renderCategoryFilters: renderCategoryFilters,
     renderArticleCards: renderArticleCards,
     renderArticle: renderArticle,
     renderRelated: renderRelated,
