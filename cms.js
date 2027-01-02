@@ -4,7 +4,7 @@ var CMS = (function () {
   'use strict';
 
   var CONTENT_DIR = './content/';
-  var MANIFEST_URL = CONTENT_DIR + 'posts.json';
+  var MANIFEST_URL = CONTENT_DIR + 'posts.json?v=20270102-book-en';
 
   // ========== MARKDOWN PARSER ==========
   function parseMarkdown(md) {
