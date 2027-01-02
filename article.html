@@ -35,6 +35,47 @@
 
 
    
+<style>
+  /* Author page only: feature the four books without changing other articles. */
+  #articleBody.about-page .author-photo { margin: 0 0 var(--space-5); }
+  #articleBody.about-page .author-photo img { width: 180px; max-width: 46%; }
+  #articleBody.about-page .author-photo figcaption { display: none; }
+  #articleBody.about-page .about-books-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 3vw, 24px);
+    margin: var(--space-6) 0 var(--space-8);
+  }
+  #articleBody.about-page .about-book-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    padding: clamp(10px, 2.5vw, 20px);
+  }
+  #articleBody.about-page .about-book-card figure { margin: 0 0 14px; }
+  #articleBody.about-page .about-book-card figure a { display: block; }
+  #articleBody.about-page .about-book-card figure img {
+    width: 100%; aspect-ratio: 0.70; object-fit: contain;
+    max-height: 360px; border: 0; border-radius: var(--radius-sm);
+    box-shadow: none;
+  }
+  #articleBody.about-page .about-book-card figcaption { display: none; }
+  #articleBody.about-page .about-book-title {
+    line-height: 1.4; font-size: clamp(13px, 1.8vw, 17px);
+    margin: 0 0 8px; overflow-wrap: anywhere;
+  }
+  #articleBody.about-page .about-book-description {
+    line-height: 1.5; font-size: clamp(12px, 1.6vw, 15px);
+    color: var(--color-text-muted); margin: 0;
+  }
+  @media (max-width: 330px) {
+    #articleBody.about-page .about-books-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
 </head>
 <body>
 <div class="site-wrapper">
@@ -156,7 +197,47 @@
         }
 
         CMS.renderArticle(post, markdown, headerEl, bodyEl);
-        CMS.renderRelated(posts, slug, relatedEl);
+        if (slug === 'about') {
+          bodyEl.classList.add('about-page');
+          var portrait = bodyEl.querySelector('figure.article-figure img[src="./content/images/photo.png"]');
+          if (portrait) portrait.closest('figure').classList.add('author-photo');
+
+          var coverImages = Array.from(bodyEl.querySelectorAll('figure.article-figure img[src^="./content/images/about-books/"]'));
+          var cards = coverImages.map(function (img) {
+            var figure = img.closest('figure');
+            var title = figure.nextElementSibling;
+            var description = title && title.nextElementSibling;
+            var link = title && title.querySelector('a');
+            return { img: img, figure: figure, title: title, description: description, link: link };
+          });
+          // Leave the readable Markdown layout intact if the book blocks change.
+          if (cards.length === 4 && cards.every(function (card) {
+            return card.link && card.title.tagName === 'P' &&
+              card.description && card.description.tagName === 'P';
+          })) {
+            var grid = document.createElement('div');
+            grid.className = 'about-books-grid';
+            cards[0].figure.before(grid);
+            cards.forEach(function (item) {
+              var card = document.createElement('div');
+              card.className = 'about-book-card';
+              var coverLink = document.createElement('a');
+              coverLink.href = item.link.href;
+              coverLink.target = '_blank';
+              coverLink.rel = 'noopener noreferrer';
+              coverLink.setAttribute('aria-label', item.link.textContent.trim());
+              item.img.before(coverLink);
+              coverLink.appendChild(item.img);
+              item.title.classList.add('about-book-title');
+              item.description.classList.add('about-book-description');
+              card.append(item.figure, item.title, item.description);
+              grid.appendChild(card);
+            });
+          }
+        }
+
+        if (slug === 'about') relatedEl.style.display = 'none';
+        else CMS.renderRelated(posts, slug, relatedEl);
       });
     });
   })();
