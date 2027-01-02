@@ -5,7 +5,15 @@
     "date": "2026-12-13",
     "category": "Геология",
     "excerpt": "Отрывок из книги. Часть II. Наше месторождение. Первые данные по учебному месторождению «Запископетрофизическое» и построение концептуальной геологической модели.",
-    "file": "2026-12-08-neftegazovoe-mestorozhdenie-kniga-chast-2.md"
+    "file": "2026-12-08-neftegazovoe-mestorozhdenie-kniga-chast-2.md",
+    "translations": {
+      "en": {
+        "title": "An Oil and Gas Field: From Geological History to Reservoir Modelling and Reserves Estimation. Part 2",
+        "excerpt": "Book excerpt: Part II, our field. Initial data for the synthetic PetroNotes Field and construction of a conceptual geological model.",
+        "file": "2026-12-08-neftegazovoe-mestorozhdenie-kniga-chast-2.en.md",
+        "category": "Geology"
+      }
+    }
   },
   {
     "slug": "neftegazovoe-mestorozhdenie-kniga-chast-1",
@@ -13,7 +21,15 @@
     "date": "2026-12-06",
     "category": "Геология",
     "excerpt": "Отрывок из книги: «Введение» и «Часть I. История геологии». Как геологи научились восстанавливать последовательность событий и измерять возраст горных пород.",
-    "file": "2026-11-30-neftegazovoe-mestorozhdenie-kniga-chast-1.md"
+    "file": "2026-11-30-neftegazovoe-mestorozhdenie-kniga-chast-1.md",
+    "translations": {
+      "en": {
+        "title": "An Oil and Gas Field: From Geological History to Reservoir Modelling and Reserves Estimation. Part 1",
+        "excerpt": "Book excerpt: Introduction and Part I, the history of geology. How geologists learned to reconstruct events and measure the age of rocks.",
+        "file": "2026-11-30-neftegazovoe-mestorozhdenie-kniga-chast-1.en.md",
+        "category": "Geology"
+      }
+    }
   },
   {
     "slug": "sovremennaya-avtomatizatsiya",

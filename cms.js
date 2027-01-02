@@ -205,7 +205,12 @@ var CMS = (function () {
   }
 
   // ========== FORMAT DATE ==========
-  function formatDate(dateStr) {
+  function formatDate(dateStr, lang) {
+    if (lang === 'en') {
+      var partsEn = dateStr.split('-');
+      var monthsEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      return parseInt(partsEn[2], 10) + ' ' + monthsEn[parseInt(partsEn[1], 10) - 1] + ' ' + partsEn[0];
+    }
     var months = [
       'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
       'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
@@ -281,6 +286,7 @@ var CMS = (function () {
         '<div class="article-card-meta">' +
           '<a class="article-card-tag category-filter-link" href="' + categoryHref(post.category) + '">' + escapeHtml(post.category) + '</a>' +
           '<span class="article-card-date">' + formatDate(post.date) + '</span>' +
+          (post.translations && post.translations.en ? '<a class="article-card-tag" lang="en" href="' + articleHref + '&amp;lang=en" aria-label="Read English version">EN</a>' : '') +
         '</div>' +
         '<h3><a class="card-title-link" href="' + articleHref + '">' + escapeHtml(post.title) + '</a></h3>' +
         '<p>' + escapeHtml(post.excerpt) + '</p>';
@@ -293,20 +299,25 @@ var CMS = (function () {
   function renderArticle(post, markdownContent, headerEl, bodyEl) {
     // Render header
     headerEl.innerHTML =
-      '<a class="article-category category-filter-link" href="' + categoryHref(post.category) + '">' + escapeHtml(post.category) + '</a>' +
+      '<a class="article-category category-filter-link" href="' + categoryHref(post.sourceCategory || post.category) + '">' + escapeHtml(post.category) + '</a>' +
       '<h1 class="article-title">' + escapeHtml(post.title) + '</h1>' +
-      '<time class="article-date" datetime="' + post.date + '">' + formatDate(post.date) + '</time>';
+      '<time class="article-date" datetime="' + post.date + '">' + formatDate(post.date, post.lang) + '</time>';
 
     // Render body
     bodyEl.innerHTML = parseMarkdown(markdownContent);
 
     // Update page title
-    document.title = post.title + ' — Записки петрофизика';
+    document.title = post.title + (post.lang === 'en' ? ' | PetroNotes' : ' — Записки петрофизика');
   }
 
   // ========== RENDER RELATED ARTICLES ==========
-  function renderRelated(posts, currentSlug, container) {
-    var related = posts.filter(function (p) { return p.slug !== currentSlug; }).slice(0, 3);
+  function renderRelated(posts, currentSlug, container, lang) {
+    var related = posts.filter(function (p) {
+      return p.slug !== currentSlug && (lang !== 'en' || (p.translations && p.translations.en));
+    }).slice(0, 3);
+    if (lang === 'en') related = related.map(function (p) {
+      return Object.assign({}, p, p.translations.en, {sourceCategory: p.category, lang: 'en'});
+    });
     if (!related.length) {
       container.style.display = 'none';
       return;
@@ -316,13 +327,13 @@ var CMS = (function () {
     related.forEach(function (post) {
       gridHtml +=
         '<article class="related-card">' +
-          '<a class="related-card-tag category-filter-link" href="' + categoryHref(post.category) + '">' + escapeHtml(post.category) + '</a>' +
-          '<h3><a class="card-title-link" href="./article.html?slug=' + encodeURIComponent(post.slug) + '">' + escapeHtml(post.title) + '</a></h3>' +
+          '<a class="related-card-tag category-filter-link" href="' + categoryHref(post.sourceCategory || post.category) + '">' + escapeHtml(post.category) + '</a>' +
+          '<h3><a class="card-title-link" href="./article.html?slug=' + encodeURIComponent(post.slug) + (post.lang === 'en' ? '&amp;lang=en' : '') + '">' + escapeHtml(post.title) + '</a></h3>' +
         '</article>';
     });
 
     container.innerHTML =
-      '<h2>Читайте также</h2>' +
+      (lang === 'en' ? '<h2>Read also</h2>' : '<h2>Читайте также</h2>') +
       '<div class="related-grid">' + gridHtml + '</div>';
   }
 

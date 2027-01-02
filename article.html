@@ -36,6 +36,19 @@
 
    
 <style>
+  /* Available translations are article-specific; the Russian catalogue remains unchanged. */
+  .article-language-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .article-language-switch a, .article-language-switch span {
+    display: inline-flex; align-items: center; padding: 5px 12px;
+    border: 1px solid var(--color-divider); border-radius: var(--radius-sm);
+    color: var(--color-text-muted); text-decoration: none; font-size: 13px;
+  }
+  .article-language-switch a:hover, .article-language-switch a:focus-visible {
+    color: var(--color-text); border-color: var(--color-text-muted);
+  }
+  .article-language-switch [aria-current="page"] {
+    background: var(--color-surface-2); color: var(--color-text); font-weight: 600;
+  }
   /* Author page only: feature the four books without changing other articles. */
   #articleBody.about-page .author-photo { margin: 0 0 var(--space-5); }
   #articleBody.about-page .author-photo img { width: 180px; max-width: 46%; }
@@ -156,11 +169,12 @@
 
 </div>
 
-<script src="./cms.js?v=20261230-title-reset"></script>
+<script src="./cms.js?v=20270102-book-en"></script>
 <script src="./app.js"></script>
 <script>
   (function () {
     var slug = CMS.getSlugFromUrl();
+    var requestedEnglish = new URLSearchParams(location.search).get("lang") === "en";
     var headerEl = document.getElementById('articleHeader');
     var bodyEl = document.getElementById('articleBody');
     var relatedEl = document.getElementById('relatedArticles');
@@ -189,14 +203,62 @@
         return;
       }
 
-      // Load the markdown file
-      CMS.loadArticle(post.file, function (loadErr, markdown) {
+      var hasEnglish = Boolean(post.translations && post.translations.en);
+      var lang = requestedEnglish && hasEnglish ? 'en' : 'ru';
+      var articleUrl = './article.html?slug=' + encodeURIComponent(slug);
+      var displayPost = lang === 'en'
+        ? Object.assign({}, post, post.translations.en, {sourceCategory: post.category, lang: 'en'})
+        : post;
+
+      if (lang === 'en') {
+        document.documentElement.lang = 'en';
+        document.querySelector('.site-logo-text').textContent = 'PetroNotes';
+        document.querySelector('.site-logo img').alt = 'PetroNotes logo';
+        document.querySelector('.header-nav > a').textContent = 'About the author (Russian)';
+        document.querySelector('.theme-toggle').setAttribute('aria-label', 'Toggle theme');
+        var backLink = document.querySelector('.back-link');
+        backLink.lastChild.nodeValue = ' All articles (Russian)';
+        document.querySelector('.site-footer .footer-inner > p').textContent =
+          'IMPORTANT: This blog and all of its posts reflect my independent analytical work. They do not represent the official or unofficial position of any company for which I have worked, currently work or may work in the future.';
+        document.querySelector('meta[name="description"]').setAttribute('content', displayPost.excerpt);
+      }
+
+      if (hasEnglish) {
+        ['ru','en'].forEach(function (language) {
+          var alternate = document.createElement('link');
+          alternate.rel = 'alternate';
+          alternate.hreflang = language;
+          alternate.href = new URL(articleUrl + (language === 'en' ? '&lang=en' : ''), location.href).href;
+          document.head.appendChild(alternate);
+        });
+      }
+
+      // Load only the chosen version of the book, leaving the original article intact.
+      CMS.loadArticle(displayPost.file, function (loadErr, markdown) {
         if (loadErr) {
-          headerEl.innerHTML = '<h1 class="article-title">' + CMS.escapeHtml(post.title) + '</h1><p style="color:var(--color-text-muted);">Не удалось загрузить содержимое статьи.</p>';
+          headerEl.innerHTML = '<h1 class="article-title">' + CMS.escapeHtml(displayPost.title) + '</h1><p style="color:var(--color-text-muted);">' +
+            (lang === 'en' ? 'Could not load the English article. <a href="' + articleUrl + '">Read the Russian original.</a>' : 'Не удалось загрузить содержимое статьи.') + '</p>';
           return;
         }
 
-        CMS.renderArticle(post, markdown, headerEl, bodyEl);
+        CMS.renderArticle(displayPost, markdown, headerEl, bodyEl);
+        if (hasEnglish) {
+          var languageSwitch = document.createElement('nav');
+          languageSwitch.className = 'article-language-switch';
+          languageSwitch.setAttribute('aria-label', lang === 'en' ? 'Article language' : 'Язык статьи');
+          ['ru','en'].forEach(function (language) {
+            var control = document.createElement(language === lang ? 'span' : 'a');
+            control.textContent = language === 'ru' ? 'RU · Русский' : 'EN · English';
+            control.lang = language;
+            if (language === lang) control.setAttribute('aria-current', 'page');
+            else {
+              control.href = articleUrl + (language === 'en' ? '&lang=en' : '');
+              control.hreflang = language;
+            }
+            languageSwitch.appendChild(control);
+          });
+          headerEl.appendChild(languageSwitch);
+        }
         if (slug === 'about') {
           bodyEl.classList.add('about-page');
           var portrait = bodyEl.querySelector('figure.article-figure img[src="./content/images/photo.png"]');
@@ -237,7 +299,7 @@
         }
 
         if (slug === 'about') relatedEl.style.display = 'none';
-        else CMS.renderRelated(posts, slug, relatedEl);
+        else CMS.renderRelated(posts, slug, relatedEl, lang);
       });
     });
   })();
